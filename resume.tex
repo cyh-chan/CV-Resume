@@ -1,114 +1,154 @@
 %-------------------------
-% Resume in Latex
-% Author : CHAN YH
-% Based off of: https://github.com/sb2nov/resume
-% License : MIT
-%------------------------
+% Resume in LaTeX
+% Author: YH CHAN
+% Based on: https://github.com/sb2nov/resume
+% License: MIT
+%-------------------------
 
-\documentclass[a4paper,11pt]{article}
+\documentclass[a4paper,10pt]{article}
 
-\usepackage{latexsym}
-\usepackage[empty]{fullpage}
+%----------PACKAGES----------
+\usepackage[english]{babel}
+\usepackage{geometry}
 \usepackage{titlesec}
-\usepackage{marvosym}
-\usepackage[usenames,dvipsnames]{color}
-\usepackage{verbatim}
 \usepackage{enumitem}
 \usepackage[hidelinks]{hyperref}
 \usepackage{fancyhdr}
-\usepackage[english]{babel}
 \usepackage{tabularx}
 \usepackage{fontawesome5}
 \usepackage[sfdefault]{roboto}
-\usepackage{raleway}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{latexsym}
+\usepackage{marvosym}
+\usepackage{verbatim}
 \input{glyphtounicode}
 
-
-%----------FONT OPTIONS----------
-% sans-serif
-% \usepackage[sfdefault]{FiraSans}
-% \usepackage[sfdefault]{roboto}
-% \usepackage[sfdefault]{noto-sans}
-% \usepackage[default]{sourcesanspro}
-
-% serif
-% \usepackage{CormorantGaramond}
-% \usepackage{charter}
-
+%----------PAGE LAYOUT----------
+\geometry{
+    a4paper,
+    top=1cm,
+    bottom=1cm,
+    left=1.5cm,
+    right=1.5cm
+}
 
 \pagestyle{fancy}
-\fancyhf{} % clear all header and footer fields
-\fancyfoot{}
+\fancyhf{}
 \renewcommand{\headrulewidth}{0pt}
 \renewcommand{\footrulewidth}{0pt}
 
-% Adjust margins
-\addtolength{\oddsidemargin}{-0.5in}
-\addtolength{\evensidemargin}{-0.5in}
-\addtolength{\textwidth}{1in}
-\addtolength{\topmargin}{-.5in}
-\addtolength{\textheight}{1.0in}
-
 \urlstyle{same}
-
-\raggedbottom
 \raggedright
-\setlength{\tabcolsep}{0in}
+\raggedbottom
 
-% Sections formatting
-\titleformat{\section}{
-  \vspace{-4pt}\scshape\raggedright\large
-}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+\setlength{\tabcolsep}{0pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
 
-% Ensure that generate pdf is machine readable/ATS parsable
+%----------TYPOGRAPHY----------
+% Default font: Roboto, 10pt
+\linespread{1.05}
+
+% Improve PDF text extraction for ATS
 \pdfgentounicode=1
 
+%----------SECTION FORMATTING----------
+\titleformat{\section}
+    {\scshape\raggedright\large\bfseries}
+    {}{0em}{}
+    [\color{black}\titlerule]
+
+\titlespacing*{\section}
+    {0pt}{9pt}{5pt}
+
 %-------------------------
-% Custom commands
+% Custom Commands
+%-------------------------
+
+% Resume bullet point
 \newcommand{\resumeItem}[1]{
-  \item\small{
-    {#1 \vspace{-2pt}}
-  }
+    \item \small{#1}
 }
 
+% Experience / education heading
 \newcommand{\resumeSubheading}[4]{
-  \vspace{-2pt}\item
-    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
-      \textbf{#1} & #2 \\
-      \textit{\small#3} & \textit{\small #4} \\
-    \end{tabular*}\vspace{-7pt}
+    \needspace{4\baselineskip}
+    \item
+    \begin{tabular*}{\textwidth}[t]
+        {@{}l@{\extracolsep{\fill}}r@{}}
+        \textbf{#1} & \small{#2} \\
+        \textit{\small #3} & \textit{\small #4} \\
+    \end{tabular*}
+    \vspace{-5pt}
 }
 
+% Secondary heading
 \newcommand{\resumeSubSubheading}[2]{
     \item
-    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
-      \textit{\small#1} & \textit{\small #2} \\
-    \end{tabular*}\vspace{-7pt}
+    \begin{tabular*}{\textwidth}
+        {@{}l@{\extracolsep{\fill}}r@{}}
+        \textit{\small #1} & \textit{\small #2} \\
+    \end{tabular*}
+    \vspace{-4pt}
 }
 
-% \newcommand{\resumeProjectHeading}[2]{
-%     \item
-%     \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
-%     \\
-%     \end{tabular*}\vspace{-7pt}
-% }
-
+% Project heading
 \newcommand{\resumeProjectHeading}[1]{
-      \item \small#1 \vspace{-5pt}
+    \item \small{#1}
+    \vspace{-2pt}
 }
 
-\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+% Resume sub-item
+\newcommand{\resumeSubItem}[1]{
+    \resumeItem{#1}
+}
 
-\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+%----------LIST FORMATTING----------
 
-\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
-\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
-\newcommand{\resumeItemListStart}{\begin{itemize}}
-\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+% Secondary bullet marker
+\renewcommand\labelitemii{
+    $\vcenter{\hbox{\tiny$\bullet$}}$
+}
+
+% Main list for experience, education,
+% and project entries
+\newcommand{\resumeSubHeadingListStart}{
+    \begin{itemize}[
+        leftmargin=0pt,
+        label={},
+        itemsep=6pt,
+        topsep=2pt,
+        parsep=0pt,
+        partopsep=0pt
+    ]
+}
+
+\newcommand{\resumeSubHeadingListEnd}{
+    \end{itemize}
+    \vspace{-4pt}
+}
+
+% Nested bullet list
+\newcommand{\resumeItemListStart}{
+    \begin{itemize}[
+        leftmargin=0.20in,
+        label=\textbullet,
+        itemsep=2pt,
+        topsep=1.5pt,
+        parsep=0pt,
+        partopsep=0pt
+    ]
+}
+
+\newcommand{\resumeItemListEnd}{
+    \end{itemize}
+    \vspace{-2pt}
+}
 
 %-------------------------------------------
 %%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
 
 \begin{document}
 
@@ -144,60 +184,66 @@
 \resumeSubHeadingListStart
 
 \resumeSubheading
+{Research \& Teaching Assistant}{Oct 2026 -- Present}
+{National University of Singapore}{Singapore, SG}
+\resumeItemListStart
+    \resumeItem{Conducted global-scale maritime research involving the analysis of fuel consumption, emissions, and related datasets.}
+    \resumeItem{Performed data preprocessing, cross-source validation, and comparative analyses to assess data consistency, reliability, and temporal trends.}
+    \resumeItem{Graded undergraduate assignments for a cohort of over 600 students in Decision Analytics using Spreadsheets and AI.}
+\resumeItemListEnd
+
+\resumeSubheading
 {Research Assistant}{Oct 2025 -- Present}
 {Singapore University of Social Sciences, University Research Office}{Singapore, SG}
 \resumeItemListStart
-    \resumeItem{Conducted methodological research at the intersection of statistical inference, causal learning, and computational statistics, with applications in the social and behavioral sciences.}
-    \resumeItem{Developed statistical modeling frameworks incorporating heterogeneous treatment effects, robust estimation, and complex dependence structures.}
-    \resumeItem{Investigated statistical learning and stochastic modeling methodologies, emphasizing non-stationarity, model specification, and inferential robustness.}
-    \resumeItem{Designed reproducible computational workflows for statistical estimation, numerical experimentation, and empirical validation.}
+    \resumeItem{Conducted methodological research in statistical inference, causal learning, and computational statistics, with applications in social and behavioral sciences.}
+    \resumeItem{Developed statistical modeling approaches addressing heterogeneous treatment effects, robust estimation, and complex dependence structures.}
+    \resumeItem{Investigated statistical learning and stochastic models under non-stationarity and model misspecification, emphasizing inferential validity and robustness.}
+    \resumeItem{Implemented reproducible computational workflows for statistical estimation, numerical simulation, and empirical model validation.}
 \resumeItemListEnd
 
 \resumeSubheading
 {Teaching Assistant}{Jan 2026 -- Present}
 {Singapore University of Social Sciences}{Singapore, SG}
 \resumeItemListStart
-    \resumeItem{Facilitated undergraduate instruction in probability theory, statistical inference, asymptotic theory, and classical linear regression.}
-    \resumeItem{Guided mathematical derivations, statistical problem-solving, and regression diagnostics, emphasizing theoretical foundations and model assumptions.}
+    \resumeItem{Tutored undergraduate students across multiple semesters in probability theory, statistical inference, asymptotic theory, and linear regression, emphasizing mathematical reasoning, statistical problem-solving, and model diagnostics.}
 \resumeItemListEnd
 
 \resumeSubheading
 {Research Intern}{Nov 2024 -- Aug 2025}
 {A*STAR, Advanced Remanufacturing and Technology Centre}{Singapore, SG}
 \resumeItemListStart
-    \resumeItem{Developed an end-to-end non-parametric learning framework for inventory optimization under stochastic demand, uncertain lead times, and non-stationary operating conditions.}
-    \resumeItem{Integrated predictive representation learning with decision optimization, investigating alternatives to conventional predict-then-optimize formulations.}
-    \resumeItem{Implemented explainable AI methodologies and conducted systematic benchmarking to evaluate decision quality, model robustness, and sensitivity to distributional shift.}
+    \resumeItem{Developed an end-to-end nonparametric machine learning framework for inventory optimization under stochastic demand, uncertain lead times, and non-stationary operating conditions.}
+    \resumeItem{Integrated predictive representation learning with downstream decision optimization, exploring alternatives to conventional predict-then-optimize approaches.}
+    \resumeItem{Applied explainable AI techniques and systematic model benchmarking to evaluate decision quality, model robustness, and sensitivity to distributional shift.}
 \resumeItemListEnd
 
 \resumeSubheading
 {Volunteer R\&D Engineer}{Nov 2023 -- Present}
 {Zaunkoenig GmbH}{Remote, International}
 \resumeItemListStart
-    \resumeItem{Collaborated with an international engineering team across Germany, the UK, the USA, and Canada on technical prototyping, product development, and design optimization.}
-    \resumeItem{Contributed to cable engineering and mechanical component optimization, balancing mass reduction, structural integrity, and functional performance.}
-    \resumeItem{Coordinated regional technical operations across Southeast Asia, integrating engineering assessments and user feedback into iterative product refinements.}
+    \resumeItem{Collaborated with international engineering teams on product prototyping, mechanical design optimization, and technical development, balancing weight reduction, structural integrity, and functional performance.}
 \resumeItemListEnd
 
 \resumeSubheading
 {Finance Operations Analyst}{Sep 2021 -- Dec 2021}
 {Indeed}{Singapore, SG}
 \resumeItemListStart
-    \resumeItem{Performed financial data validation, reconciliation, and quality assurance to maintain data integrity across international operations.}
+    \resumeItem{Validated and reconciled financial datasets across international operations, identifying discrepancies and maintaining data accuracy and integrity.}
 \resumeItemListEnd
 
 \resumeSubheading
 {Finance Specialist}{Aug 2019 -- Aug 2021}
 {Singapore Armed Forces}{Singapore, SG}
 \resumeItemListStart
-    \resumeItem{Oversaw financial operations, budgetary controls, and compliance assessments within government regulatory frameworks.}
+    \resumeItem{Managed financial operations, budgetary controls, and compliance assessments in accordance with government financial regulations.}
 \resumeItemListEnd
 
 \resumeSubheading
 {Wealth Management Intern}{Sep 2018 -- May 2019}
 {DBS Bank}{Singapore, SG}
 \resumeItemListStart
-    \resumeItem{Conducted operational analyses and systematic documentation reviews to support process efficiency and regulatory compliance.}
+    \resumeItem{Analyzed operational workflows and reviewed financial documentation to support process efficiency, data accuracy, and regulatory compliance.}
 \resumeItemListEnd
 
 \resumeSubHeadingListEnd
@@ -210,87 +256,66 @@
 %          {Apache Beam is a unified model for defining both batch and streaming data-parallel processing pipelines}
 %     \resumeItemListEnd
 %    \resumeSubHeadingListEnd
-%-------------------------------------------
+% -------------------------------------------
 
 %-----------Research & PROJECTS-----------
-\section{Research}
+\section{Research \& Projects}
 \resumeSubHeadingListStart
+
+\resumeProjectHeading
+{\textbf{Real-Time Vision-Guided State Estimation and Autonomous Navigation in Dynamic Virtual Markets} $|$ \emph{Independent}}
+\resumeItemListStart
+    \resumeItem{Developed a closed-loop computer vision and decision-making framework using live screen observations, integrating super-resolution template matching, neural OCR, and real-time DOM event streaming.}
+    \resumeItem{Formulated multi-level navigation as a weighted graph optimization problem using Dijkstra's algorithm, integrating spatial calibration, online velocity estimation, and event-driven state transitions.}
+    \resumeItem{Designed a robust entity-resolution pipeline combining occlusion-tolerant string matching, semantic constraints, image enhancement, and frame-differenced visual verification under noisy conditions.}
+    \resumeItem{Engineered a low-latency, human-in-the-loop architecture incorporating region-based screen capture, motion-aware coordinate updates, and isolated input dispatch for responsive execution.}
+\resumeItemListEnd
 
 \resumeProjectHeading
 {\textbf{Regime-Aware Statistical Learning for Financial Markets} $|$ \emph{Dr. Fan Zengyan}}
 \resumeItemListStart
-    \resumeItem{Developing a regime-aware statistical learning framework to characterize heterogeneous asset-price responses to exogenous macroeconomic shocks under structural breaks and time-varying dependence.}
-    \resumeItem{Integrating high-frequency financial observations with macroeconomic state variables to model non-linear interactions, evolving dependence structures, and regime-dependent transmission mechanisms.}
-    \resumeItem{Investigating adaptive feature representations and statistical learning methodologies to characterize cross-asset response heterogeneity and improve inference under non-stationary market conditions.}
+    \resumeItem{Developing a regime-aware statistical learning framework to model heterogeneous asset-price responses to macroeconomic shocks under structural breaks and time-varying dependence.}
+    \resumeItem{Integrating high-frequency financial data with macroeconomic indicators to characterize nonlinear interactions, evolving dependence structures, and regime-dependent transmission mechanisms.}
+    \resumeItem{Investigating adaptive feature representations and statistical learning methods to improve inference and characterize cross-asset heterogeneity under non-stationarity.}
 \resumeItemListEnd
 
 \resumeProjectHeading
 {\textbf{Stratified Non-Attendance Modeling in Clinical Datasets} $|$ \emph{Dr. Fan Zengyan}}
 \resumeItemListStart
-    \resumeItem{Developing a unified statistical framework integrating survival analysis, generalized linear models, and robust inferential procedures to characterize heterogeneous non-attendance mechanisms.}
-    \resumeItem{Incorporating heteroscedasticity-consistent covariance estimation, cluster-robust inference, and non-parametric variance decomposition to accommodate correlated observations and heterogeneous variability.}
-    \resumeItem{Investigating demographic, behavioral, and temporal determinants of non-attendance through stratified estimation and model diagnostics, emphasizing inferential robustness across heterogeneous subpopulations.}
+    \resumeItem{Developing a statistical modeling framework integrating survival analysis, generalized linear models, and robust inference to characterize heterogeneous non-attendance mechanisms.}
+    \resumeItem{Incorporating heteroscedasticity-consistent covariance estimation, cluster-robust inference, and nonparametric variance decomposition to account for correlated observations and heterogeneous variability.}
+    \resumeItem{Investigating demographic, behavioral, and temporal determinants through stratified estimation and model diagnostics, emphasizing robustness across heterogeneous subpopulations.}
 \resumeItemListEnd
 
 \resumeProjectHeading
 {\textbf{Causal Machine Learning for Heterogeneous Treatment Effects} $|$ \emph{Dr. Fan Zengyan}}
 \resumeItemListStart
-    \resumeItem{Developed a unified causal learning framework integrating Double Machine Learning and Causal Forests to estimate conditional average treatment effects in high-dimensional observational settings.}
-    \resumeItem{Implemented cross-validated propensity score estimation, overlap diagnostics, and deterministic support trimming to improve estimation stability under limited covariate overlap.}
-    \resumeItem{Applied unsupervised clustering to individualized treatment effect estimates to identify latent responder profiles and characterize heterogeneity in treatment responses.}
-    \resumeItem{Constructed interpretable treatment assignment strategies using Optimal Policy Trees, linking heterogeneous effect estimation with individualized policy optimization.}
+    \resumeItem{Developed a causal machine learning framework integrating Double Machine Learning and Causal Forests to estimate heterogeneous treatment effects in high-dimensional observational data.}
+    \resumeItem{Implemented cross-validated propensity score estimation, overlap diagnostics, and support trimming to improve estimation stability under limited covariate overlap.}
+    \resumeItem{Applied unsupervised clustering to individualized treatment effect estimates to identify latent responder profiles and characterize treatment heterogeneity.}
+    \resumeItem{Constructed interpretable treatment assignment strategies using Optimal Policy Trees, integrating heterogeneous effect estimation with policy optimization.}
 \resumeItemListEnd
 
 \resumeProjectHeading
 {\textbf{Multivariate Time Series Forecasting for Equity Price Prediction} $|$ \emph{Dr. Zhou Tianyi}}
 \resumeItemListStart
-    \resumeItem{Conducted a systematic empirical benchmark of classical statistical models and neural forecasting architectures under non-stationary, high-noise financial conditions.}
-    \resumeItem{Evaluated ARIMA, ARIMAX, LSTM, N-HiTS, PatchTST, and StemGNN using walk-forward validation across multiple forecasting horizons to assess out-of-sample predictive performance.}
-    \resumeItem{Investigated horizon-dependent model performance and the contribution of exogenous information through feature attribution analysis and comparative model evaluation.}
-    \resumeItem{Established that parsimonious statistical models outperform more complex architectures at shorter horizons, while neural models exhibit stronger predictive performance over longer horizons.}
+    \resumeItem{Benchmarked classical statistical models and deep learning architectures for multivariate financial time series forecasting under non-stationary market conditions.}
+    \resumeItem{Evaluated ARIMA, ARIMAX, LSTM, N-HiTS, PatchTST, and StemGNN using walk-forward validation across multiple forecasting horizons.}
+    \resumeItem{Analyzed horizon-dependent predictive performance and the contribution of exogenous variables through feature attribution and comparative evaluation.}
+    \resumeItem{Demonstrated that parsimonious statistical models outperform complex architectures at shorter horizons, while neural models achieve stronger performance over longer horizons.}
 \resumeItemListEnd
 
 \resumeProjectHeading
 {\textbf{Data-Driven Framework for Enhancing Supply Chain Resilience} $|$ \emph{Dr. Liu Ning}}
 \resumeItemListStart
-    \resumeItem{Developed an end-to-end non-parametric learning framework for stochastic inventory control, integrating predictive representation learning with direct replenishment policy optimization.}
-    \resumeItem{Formulated a decision-focused learning approach based on empirical risk minimization, circumventing explicit demand distribution modeling and conventional Predict-Then-Optimize pipelines.}
-    \resumeItem{Incorporated feature attribution methodologies to investigate learned decision policies and quantify the influence of operational variables on replenishment decisions.}
-    \resumeItem{Demonstrated improved inventory performance and robustness to distributional shift through systematic evaluation against conventional forecasting-based optimization baselines.}
+    \resumeItem{Developed an end-to-end nonparametric learning framework for stochastic inventory optimization, integrating predictive representation learning with direct replenishment policy optimization.}
+    \resumeItem{Formulated a decision-focused learning approach using empirical risk minimization, eliminating explicit demand distribution modeling and conventional predict-then-optimize pipelines.}
+    \resumeItem{Applied feature attribution methods to interpret learned decision policies and quantify the influence of operational variables on replenishment decisions.}
+    \resumeItem{Demonstrated improved inventory performance and robustness to distributional shift through systematic benchmarking against forecasting-based optimization baselines.}
 \resumeItemListEnd
 
 \resumeSubHeadingListEnd
 
-      % {\textbf{Personal Website} $|$ \emph{HTML/CSS, JavaScript}}{May 2024 -- Jun 2024}
-      % \resumeItemListStart
-      %   \resumeItem{Designed and developed a personal website using HTML, CSS, and JavaScript, showcasing strong front-end development skills}
-      %   \resumeItem{Deployed the website to a GitHub repository, demonstrating proficiency in version control and collaborative coding practices}
-      %   \resumeItem{Hosted the website under a personal domain using Cloudflare, ensuring reliable and secure access with optimized performance}
-      %   \resumeItem{Implemented responsive design principles to ensure the website is user-friendly across various devices and screen sizes}
-      %   \resumeItem{Utilized Cloudflare services for enhanced security, performance optimization, and efficient content delivery, improving user experience and site reliability}
-      % \resumeItemListEnd
-      % \resumeProjectHeading
-      %     {\textbf{COVID-19 Safe-Entry Clone System} $|$ \emph{HTML/CSS, JavaScript, SQL}}{Sep 2020}
-      %     \resumeItemListStart
-      %       \resumeItem{Developed a Safe Entry clone system to log visitor entries at various locations during the COVID-19 pandemic, facilitating effective contact tracing}
-      %       \resumeItem{Utilized front-end technologies like HTML, CSS, and JavaScript to create a user-friendly interface for seamless visitor check-in}
-      %       \resumeItem{Integrated a MySQL database to store visitor logs securely and ensure quick retrieval for health authorities}
-      %       \resumeItem{Designed the system to comply with data privacy regulations, ensuring sensitive information is handled responsibly}
-      %       \resumeItem{Enhanced the system with real-time reporting features to assist health authorities in tracking and isolating potential COVID-19 clusters efficiently}
-      %     \resumeItemListEnd
-      % \resumeProjectHeading
-      %     {\textbf{Digitalization by Frank, OCBC} $|$ \emph{Microsoft Suite, Adobe XD}}{Apr 2018 -- Jun 2018}
-      %     \resumeItemListStart
-      %       \resumeItem{Collaborated with a team of four to propose and prototype innovative digitalization strategies aimed at enhancing OCBC Bank's appeal to younger customers}
-      %       \resumeItem{Conducted market research to identify the digital banking needs and preferences of the youth demographic, informing the development of targeted solutions}
-      %       \resumeItem{Designed user-friendly mobile app features and an intuitive interface to improve user engagement and streamline banking experiences for young customers}
-      %       \resumeItem{Developed interactive prototypes using Adobe XD, demonstrating proposed features and enhancements to OCBC stakeholders}
-      %       \resumeItem{Presented project findings and prototypes to OCBC executives, providing actionable insights and recommendations for future digital banking initiatives}
-      %       \resumeItem{Received positive feedback from OCBC stakeholders, highlighting the potential impact of the proposed digitalization strategies on customer satisfaction and retention}
-      %     \resumeItemListEnd
-
-
-%
 %-----------Competency-----------
 \section{Compentencies}
 \begin{itemize}[leftmargin=0.15in, label={}]
